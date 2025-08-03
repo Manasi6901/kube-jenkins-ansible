@@ -1,0 +1,19 @@
+pipeline {
+
+agent any
+
+    stages {
+        stage('Clone Repo') {
+            steps {
+                git url: 'https://github.com/yourusername/yourrepo.git', branch: 'main'
+            }
+        }
+
+        stage('Run Ansible Playbook') {
+            steps {
+                sh 'kubectl exec -n devops ansible -- ansible-playbook /path/to/deploy_app.yml -i /path/to/inventory.ini'
+            }
+        }
+    }
+}
+

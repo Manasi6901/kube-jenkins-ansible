@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ansible
+  namespace: devops
+spec:
+  containers:
+  - name: ansible
+    image: manasi6901/ansible-pod:latest
+    command: [ "sleep", "infinity" ]
